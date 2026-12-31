@@ -38,6 +38,15 @@ the **no-root** path only: `check`, `install <apk>`, `setup --no-root`.
   reachable in the root bootstrap flow. The dialog handler covers every command, so
   `--no-root` will benefit if a restart step is added there later.
 
+## Build status
+
+`./gradlew assembleDebug` succeeds with JDK 17, Android SDK Platform 35 and
+build-tools 35.0.0 (verified on a Colab CPU session): without the binary the APK is
+about 0.8 MB; with `libtizenforge.so` from `tizenforge-aarch64-linux` v0.2.3 it is
+about 4.6 MB and the merged manifest has `extractNativeLibs=true`. `lintDebug` passes
+with warnings only. Not yet tried on a phone or against a TV (exec from
+`nativeLibraryDir`, SAF picker, local-network permission).
+
 ## Where to put the binary
 
 No binary is committed. Download the aarch64 **static** Linux release asset from
